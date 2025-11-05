@@ -1,0 +1,191 @@
+ .table-container {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+ .table-title {
+  border-bottom: 2px solid #e9ecef;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  color: darkslateblue;
+}
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 16px 12px;
+            text-align: left;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        th {
+            background-color: darkslateblue; /* Cor sólida para o cabeçalho */
+            color: #ffffff;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 12px;
+        }
+
+        /* Alinhar coluna Total à direita */
+       
+        th:nth-child(6),
+        td:nth-child(6) {
+            text-align: right;
+        }
+
+        td {
+            color: #555;
+        }
+
+        tr {
+            transition: background-color 0.3s ease;
+        }
+
+       
+/*
+        tr:nth-child(even) {
+            background-color: #fafbff;
+        }
+*/
+         tr:hover {
+            background-color: #fafbff;
+        }
+
+        /* Estilos para Status */
+        .status {
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .status.novo {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status.pronto{
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status.pago {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status.pendente {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status.cancelado {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Estilos para Delivery */
+        .delivery {
+          /*  text-align: center;*/
+            font-weight: 500;
+        }
+
+        .delivery.sim {
+            color: #28a745;
+        }
+
+        .delivery.nao {
+            color: #dc3545;
+        }
+
+        /* Estilos para o botão de detalhes */
+        .details-btn {
+            background-color: #007bff;
+            color: #ffffff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            text-transform: uppercase;
+        }
+
+        .details-btn:hover {
+            background-color: #0056b3;
+            transform: translateY(-1px);
+        }
+
+        .details-btn:active {
+            transform: translateY(0);
+        }
+
+        .total {
+            font-weight: bold;
+        }
+
+        /* Rodapé */
+        tfoot th {
+            background-color: darkslateblue; /* Mesma cor sólida do cabeçalho */
+            color: #ffffff;
+            font-weight: 600;
+            text-align: left;
+            border-top: 2px solid #e9ecef;
+        }
+
+        tfoot th.total-label {
+            text-align: right;
+            padding-right: 12px;
+        }
+
+        tfoot th.total-value {
+            text-align: right;
+            color: #ffffff;
+            font-size: 16px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            th, td {
+                padding: 12px 8px;
+                font-size: 13px;
+            }
+
+            th {
+                font-size: 11px;
+                display: table-cell; /* Garante que o cabeçalho seja visível */
+            }
+
+            .details-btn {
+                width: 100%;
+                padding: 10px;
+            }
+
+            tfoot th.total-label {
+                text-align: left;
+            }
+
+            tfoot th.total-value {
+                text-align: left;
+                font-size: 14px;
+            }
+
+            /* Mantém alinhamento à direita para coluna Total em telas menores */
+            th:nth-child(5),
+            td:nth-child(5) {
+                text-align: right;
+            }
+        }

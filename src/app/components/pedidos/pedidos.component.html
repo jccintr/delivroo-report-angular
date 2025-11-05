@@ -1,0 +1,64 @@
+<div class="table-container">
+        <div class="table-title">
+            <h2>{{ getNomeMes(mes) }} de {{ ano }}</h2>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Nome</th>
+                    <th>Telefone</th>
+                    <th>Delivery</th>
+                    <th>Pagamento</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Detalhes</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                @for (pedido of pedidos; track $index) {
+                <tr>
+                    <td>{{pedido.data}}</td>
+                    <td>{{pedido.nome}}</td>
+                    <td>{{pedido.telefone}}</td>
+                   
+                    @if(pedido.delivery){
+                       <td class="delivery sim">Delivery</td>
+                    }@else {
+                       <td class="delivery nao">Retirar</td>
+                    }
+                   
+                     <td>{{pedido.forma_pagamento}}</td>
+                    <td class="total">$ {{calculaTotalPedido(pedido)}}</td>
+                    @switch (pedido.status_pedido.descricao_curta) {
+                         @case ('Novo') {
+                            <td><span class="status novo">{{pedido.status_pedido.descricao_curta}}</span></td>
+                        }
+                        @case ('Pronto') {
+                           <td><span class="status pronto">{{pedido.status_pedido.descricao_curta}}</span></td>
+                        }
+                        @case ('Cancelado') {
+                           <td><span class="status cancelado">{{pedido.status_pedido.descricao_curta}}</span></td>
+                        }
+                        @default {
+                            <td><span class="status pago">{{pedido.status_pedido.descricao_curta}}</span></td>
+                        }
+                    }
+                   
+                    <td><button class="details-btn" (click)="viewDetails(pedido.id)">Visualizar</button></td>
+                </tr>
+            }
+               
+            </tbody>
+            <tfoot>
+                <tr>
+
+                   
+                    <th colspan="8" class="total-value">Total: $ {{ totalGeral.toFixed(2)}}</th>
+                    
+                </tr>
+            </tfoot>
+        </table>
+        <app-modal [pedido]="selectedPedido" [isOpen]="isModalOpen" (close)="closeModal()"/>
+    </div>

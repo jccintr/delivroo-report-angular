@@ -1,0 +1,32 @@
+.card {
+   
+   margin-bottom: 5px;
+}
+
+.first_line {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.obrigatorios {
+    margin-left: 20px;
+    display: flex;
+    flex-direction: column;
+   
+   
+}
+.obrigatorios span {
+  font-size: 12px;
+}
+
+.adicionais {
+    margin-left: 20px;
+    display: flex;
+    flex-direction: column;
+   
+   
+}
+.adicionais span {
+  font-size: 12px;
+}

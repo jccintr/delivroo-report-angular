@@ -1,0 +1,9 @@
+ <p><strong>ITENS DO PEDIDO</strong></p>
+<div>
+@for (item of items_pedido; track $index) {
+
+      <app-card-item-pedido [item]="item"/>
+    
+    }
+  
+</div>    

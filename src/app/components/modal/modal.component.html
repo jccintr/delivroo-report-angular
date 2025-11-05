@@ -1,0 +1,29 @@
+@if(isOpen){
+    <div  class="modal-overlay">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Detalhes do Pedido</h2>
+      <button class="close-btn" (click)="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" >
+      <p><strong>Data:</strong> {{ pedido.data }}</p>
+      <p><strong>Nome:</strong> {{ pedido.nome }}</p>
+      <p><strong>Telefone:</strong> {{ pedido.telefone }}</p>
+      <p><strong>Pagamento:</strong> {{ pedido.forma_pagamento }}</p>
+      @if(pedido.delivery){
+         <p><strong>Entrega:</strong> {{ pedido.endereco }}</p>
+      }
+      <app-itens-pedido [items_pedido]="pedido.itens_pedido"/>
+      @if(pedido.delivery){
+         <p class="totais">Total dos Itens: $ {{pedido.total}}</p>
+         <p class="totais">Taxa de Entrega ({{pedido.bairro}}): $ {{pedido.taxa_entrega}}</p>
+      }
+     
+      <p class="totais bold">Total do Pedido: $ {{calculaTotalPedido().toFixed(2)}}</p>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-close-btn" (click)="closeModal()">Fechar</button>
+    </div>
+  </div>
+</div>
+}
