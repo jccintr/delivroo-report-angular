@@ -6,6 +6,31 @@ describe('CardItemPedidoComponent', () => {
   let component: CardItemPedidoComponent;
   let fixture: ComponentFixture<CardItemPedidoComponent>;
 
+
+
+  const mockProduto = {
+  id: 1,
+  user_id: 1,
+  categoria_id: 1,
+  nome: "Big Taste",
+  descricao: "Dois hamburgueres, alface, molho especial",
+  imagem: "https://imagem.com",
+  preco: '10.99',
+  ativo: true,
+  pizza: false,
+  };
+
+  const mockItemPedido = {
+  id: 1,
+  quantidade: 1,
+  total: '10',
+  obrigatorios: [],
+  adicionais: [],
+  observacao: null,
+  produto: mockProduto,
+  }
+
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [CardItemPedidoComponent]
@@ -18,6 +43,8 @@ describe('CardItemPedidoComponent', () => {
   });
 
   it('should create', () => {
+    component.item = mockItemPedido;
+    fixture.detectChanges();
     expect(component).toBeTruthy();
   });
 });

@@ -1,15 +1,15 @@
 <div class="card">
     <div class="first_line">
-        <span>{{item.quantidade}}  {{item.produto.nome}}</span>
-        <span>{{item.total}}</span>
+        <span>{{item?.quantidade}}  {{item?.produto.nome}}</span>
+        <span>{{item?.total}}</span>
     </div>
     <div class="obrigatorios">
-     @for (obrigatorio of item.obrigatorios; track $index) {
+     @for (obrigatorio of item?.obrigatorios; track $index) {
          <span>{{obrigatorio}}</span>
      }
      </div>
       <div class="adicionais">
-      @for (adicional of item.adicionais; track $index) {
+      @for (adicional of item?.adicionais; track $index) {
          <span>+ {{adicional}}</span>
       }
       </div>

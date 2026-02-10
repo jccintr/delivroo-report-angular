@@ -60,7 +60,7 @@ export class PedidosComponent implements OnInit {
   }
 
   formatMoney(value:number): string {
-     return value.toFixed(2);
+     return value.toFixed(2).replace('.', ',');
   }
 
   viewDetails(id: number) {

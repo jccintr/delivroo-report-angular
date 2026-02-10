@@ -1,6 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PedidosComponent } from './pedidos.component';
+import { provideHttpClientTesting } from '@angular/common/http/testing';  
+import { provideHttpClient } from '@angular/common/http';
+
 
 describe('PedidosComponent', () => {
   let component: PedidosComponent;
@@ -8,7 +11,11 @@ describe('PedidosComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PedidosComponent]
+      imports: [PedidosComponent],
+       providers: [
+        provideHttpClient(),  // HttpClient base (obrigatório!)
+        provideHttpClientTesting()  //  Mock para testes HTTP
+      ]
     })
     .compileComponents();
 
